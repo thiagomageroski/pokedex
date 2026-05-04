@@ -17,10 +17,7 @@ const infoCategoria = document.getElementById('info-categoria');
 const infoTipo      = document.getElementById('info-tipo');
 const infoAltura    = document.getElementById('info-altura');
 const infoPeso      = document.getElementById('info-peso');
-const infoConfianca = document.getElementById('info-confianca');
 const infoDescricao = document.getElementById('info-descricao');
-const barraPreench  = document.getElementById('barra-preenchimento');
-const top3Lista     = document.getElementById('top3-lista');
 
 
 function mostrarEstado(estado) {
@@ -34,9 +31,7 @@ function resetarUI() {
   infoVazia.classList.remove('oculto');
   infoCheia.classList.add('oculto');
   inputArquivo.value = '';
-  barraPreench.style.width = '0%';
 }
-
 
 inputArquivo.addEventListener('change', async (evento) => {
   const arquivo = evento.target.files[0];
@@ -88,7 +83,6 @@ function preencherResultado(dados) {
   infoAltura.textContent    = dados.altura;
   infoPeso.textContent      = dados.peso;
   infoDescricao.textContent = dados.descricao;
-  infoConfianca.textContent = dados.confianca + '%';
 
   infoTipo.innerHTML = '';
   (dados.tipo || []).forEach(t => {
@@ -98,19 +92,8 @@ function preencherResultado(dados) {
     infoTipo.appendChild(span);
   });
 
-  top3Lista.innerHTML = '';
-  (dados.top_3 || []).forEach(p => {
-    const li = document.createElement('li');
-    li.innerHTML = `<span>${p.nome}</span><span>${p.confianca}%</span>`;
-    top3Lista.appendChild(li);
-  });
-
   infoVazia.classList.add('oculto');
   infoCheia.classList.remove('oculto');
-
-  setTimeout(() => {
-    barraPreench.style.width = dados.confianca + '%';
-  }, 100);
 
 }
 
@@ -138,7 +121,6 @@ function bipe() {
     osc.stop(ctx.currentTime + 0.2);
   } catch(e) {  }
 }
-
 
 botaoReset.addEventListener('click', resetarUI);
 
