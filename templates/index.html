@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex — IA com CNN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <div class="cenario">
+
+    <header class="cabecalho">
+      <h1>POKÉDEX <span>· IA</span></h1>
+      <p class="subtitulo">Reconhecimento de Pokémon via Rede Neural Convolucional &mdash; Extração RGB</p>
+    </header>
+
+    <main class="pokedex">
+
+      <section class="lado-esquerdo">
+
+        <div class="topo-luzes">
+          <div class="lente-grande">
+            <div class="brilho"></div>
+          </div>
+          <div class="luzes-pequenas">
+            <span class="led led-vermelho"></span>
+            <span class="led led-amarelo"></span>
+            <span class="led led-verde"></span>
+          </div>
+        </div>
+
+        <div class="moldura-tela">
+          <div class="indicadores-tela">
+            <span class="bola-azul"></span>
+            <span class="bola-azul"></span>
+          </div>
+
+          <div class="tela-principal" id="tela">
+
+            <div class="estado estado-inicial" id="estado-inicial">
+              <div class="silhueta">?</div>
+              <p class="msg-tela">AGUARDANDO IMAGEM</p>
+              <p class="dica-tela">faça upload de uma imagem<br/>para identificar o Pokémon</p>
+            </div>
+
+            <div class="estado estado-loading oculto" id="estado-loading">
+              <div class="scanner"></div>
+              <p class="msg-tela piscando">ANALISANDO PIXELS RGB...</p>
+              <div class="barras-rgb">
+                <span class="barra r"></span>
+                <span class="barra g"></span>
+                <span class="barra b"></span>
+              </div>
+            </div>
+
+            <div class="estado estado-resultado oculto" id="estado-resultado">
+              <img id="img-resultado" src="" alt="Pokémon identificado" />
+              <div class="overlay-scan"></div>
+            </div>
+
+            <div class="estado estado-erro oculto" id="estado-erro">
+              <div class="x-erro">!</div>
+              <p class="msg-tela" id="msg-erro">ERRO</p>
+            </div>
+
+          </div>
+
+          <div class="botoes-tela">
+            <div class="botao-redondo"></div>
+            <div class="grupo-botoes">
+              <div class="barra-pequena"></div>
+              <div class="barra-pequena"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controles">
+          <div class="dpad">
+            <span class="dpad-cima"></span>
+            <span class="dpad-direita"></span>
+            <span class="dpad-baixo"></span>
+            <span class="dpad-esquerda"></span>
+            <span class="dpad-centro"></span>
+          </div>
+
+          <div class="botoes-acao">
+            <label for="input-arquivo" class="botao-upload" id="botao-upload">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 16h14v2H5v-2z"/></svg>
+              ENVIAR IMAGEM
+            </label>
+            <input type="file" id="input-arquivo" accept="image/*" hidden />
+
+            <button class="botao-reset" id="botao-reset">RESETAR</button>
+          </div>
+        </div>
+
+      </section>
+
+      <div class="dobradica"></div>
+
+      <section class="lado-direito">
+
+        <div class="moldura-dados">
+          <div class="cabecalho-dados">
+            <span class="led-azul-pequeno"></span>
+            <h2 id="titulo-pokemon">DESCONHECIDO</h2>
+          </div>
+
+          <div class="conteudo-dados" id="conteudo-dados">
+
+            <div class="info-vazia" id="info-vazia">
+              <pre class="ascii-pokebola">
+        .--""--.
+      .'  .--.  '.
+     /   /    \   \
+     |   |    |   |
+     '.   '--'   .'
+       '--....--'
+              </pre>
+              <p>Nenhum Pokémon identificado ainda.</p>
+              <p class="info-instrucao">Faça upload de uma imagem na tela ao lado.</p>
+            </div>
+
+            <div class="info-cheia oculto" id="info-cheia">
+              <div class="linha-info">
+                <span class="label">Nº</span>
+                <span class="valor" id="info-numero">—</span>
+              </div>
+              <div class="linha-info">
+                <span class="label">Categoria</span>
+                <span class="valor" id="info-categoria">—</span>
+              </div>
+              <div class="linha-info">
+                <span class="label">Tipo</span>
+                <span class="valor tipos" id="info-tipo">—</span>
+              </div>
+              <div class="linha-info dupla">
+                <div>
+                  <span class="label">Altura</span>
+                  <span class="valor" id="info-altura">—</span>
+                </div>
+                <div>
+                  <span class="label">Peso</span>
+                  <span class="valor" id="info-peso">—</span>
+                </div>
+              </div>
+
+              <div class="caixa-confianca">
+                <div class="label-confianca">
+                  <span>CONFIANÇA DA IA</span>
+                  <span id="info-confianca">0%</span>
+                </div>
+                <div class="barra-confianca">
+                  <div class="preenchimento-confianca" id="barra-preenchimento"></div>
+                </div>
+              </div>
+
+              <div class="caixa-descricao">
+                <p class="label">Descrição</p>
+                <p class="texto-descricao" id="info-descricao">—</p>
+              </div>
+
+              <div class="top3" id="top3-container">
+                <p class="label">Top 3 candidatos</p>
+                <ul id="top3-lista"></ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="alto-falante">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="rodape">
+      <p>Projeto Acadêmico · Inteligência Artificial · CNN treinada com extração RGB</p>
+    </footer>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

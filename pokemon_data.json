@@ -1,0 +1,122 @@
+{
+  "Starmie": {
+    "numero": "#121",
+    "tipo": ["Água", "Psíquico"],
+    "categoria": "Pokémon Misterioso",
+    "altura": "1.1 m",
+    "peso": "80.0 kg",
+    "descricao": "O núcleo central de Starmie brilha com as sete cores do arco-íris. Algumas pessoas valorizam esse núcleo como uma joia. Acredita-se que ele se comunica com outros de sua espécie usando sinais luminosos."
+  },
+  "Mr_Mime": {
+    "numero": "#122",
+    "tipo": ["Psíquico", "Fada"],
+    "categoria": "Pokémon Bloqueador",
+    "altura": "1.3 m",
+    "peso": "54.5 kg",
+    "descricao": "Mestre da pantomima, Mr. Mime usa suas habilidades para criar barreiras invisíveis no ar. Se alguém zombar de seu pé de mímica, ele pode ficar furioso e atacar com tapas estrondosos."
+  },
+  "Scyther": {
+    "numero": "#123",
+    "tipo": ["Inseto", "Voador"],
+    "categoria": "Pokémon Louva-a-Deus",
+    "altura": "1.5 m",
+    "peso": "56.0 kg",
+    "descricao": "Scyther é incrivelmente rápido. Suas lâminas afiadas como navalhas podem cortar troncos grossos com facilidade. Movimenta-se em zigue-zague para confundir seus oponentes."
+  },
+  "Jynx": {
+    "numero": "#124",
+    "tipo": ["Gelo", "Psíquico"],
+    "categoria": "Pokémon Beijo Humano",
+    "altura": "1.4 m",
+    "peso": "40.6 kg",
+    "descricao": "Jynx anda balançando o quadril ritmicamente, como se dançasse. Seus movimentos são tão cativantes que pessoas próximas começam a balançar junto, sem perceber."
+  },
+  "Electabuzz": {
+    "numero": "#125",
+    "tipo": ["Elétrico"],
+    "categoria": "Pokémon Elétrico",
+    "altura": "1.1 m",
+    "peso": "30.0 kg",
+    "descricao": "Quando uma tempestade se aproxima, Electabuzz disputam para subir em postes para atrair raios. Algumas usinas de energia mantêm esses Pokémon como prevenção contra apagões."
+  },
+  "Magmar": {
+    "numero": "#126",
+    "tipo": ["Fogo"],
+    "categoria": "Pokémon Cuspidor",
+    "altura": "1.3 m",
+    "peso": "44.5 kg",
+    "descricao": "Magmar nasce em vulcões ativos. Seu corpo arde em chamas alaranjadas que tornam difícil distingui-lo do fogo ao redor. Quando atacado, libera baforadas ardentes pela boca."
+  },
+  "Pinsir": {
+    "numero": "#127",
+    "tipo": ["Inseto"],
+    "categoria": "Pokémon Mantém-Bicho",
+    "altura": "1.5 m",
+    "peso": "55.0 kg",
+    "descricao": "Pinsir agarra inimigos com suas pinças poderosas e os esmaga até partir-los ao meio. Quando o oponente é forte demais, ele os arremessa para bem longe."
+  },
+  "Tauros": {
+    "numero": "#128",
+    "tipo": ["Normal"],
+    "categoria": "Pokémon Touro Selvagem",
+    "altura": "1.4 m",
+    "peso": "88.4 kg",
+    "descricao": "Quando Tauros está prestes a atacar, ele chicoteia o próprio corpo com suas longas caudas. Galopa pelas planícies a 70 km/h, derrubando qualquer coisa em seu caminho."
+  },
+  "Magikarp": {
+    "numero": "#129",
+    "tipo": ["Água"],
+    "categoria": "Pokémon Peixe",
+    "altura": "0.9 m",
+    "peso": "10.0 kg",
+    "descricao": "Magikarp é considerado o Pokémon mais fraco que existe. Sua habilidade de splash é praticamente inútil. Mesmo assim, é incrivelmente resistente e vive em quase qualquer corpo d'água."
+  },
+  "Gyarados": {
+    "numero": "#130",
+    "tipo": ["Água", "Voador"],
+    "categoria": "Pokémon Atroz",
+    "altura": "6.5 m",
+    "peso": "235.0 kg",
+    "descricao": "Quando Magikarp evolui, suas células cerebrais sofrem uma transformação violenta, despertando Gyarados. Sua fúria é lendária — registros antigos relatam que ele destruiu cidades inteiras."
+  },
+  "Lapras": {
+    "numero": "#131",
+    "tipo": ["Água", "Gelo"],
+    "categoria": "Pokémon Transporte",
+    "altura": "2.5 m",
+    "peso": "220.0 kg",
+    "descricao": "Lapras é gentil e adora carregar pessoas em suas costas pelo mar. Compreende a fala humana e canta canções melancólicas que ecoam pelas águas do oceano."
+  },
+  "Ditto": {
+    "numero": "#132",
+    "tipo": ["Normal"],
+    "categoria": "Pokémon Transformação",
+    "altura": "0.3 m",
+    "peso": "4.0 kg",
+    "descricao": "Ditto reconfigura sua estrutura celular para se transformar em qualquer coisa que veja. No entanto, se tentar se transformar de memória, geralmente comete pequenos erros."
+  },
+  "Eevee": {
+    "numero": "#133",
+    "tipo": ["Normal"],
+    "categoria": "Pokémon Evolução",
+    "altura": "0.3 m",
+    "peso": "6.5 kg",
+    "descricao": "Eevee tem um código genético irregular e instável, permitindo que evolua para várias formas diferentes dependendo do ambiente em que vive."
+  },
+  "Vaporeon": {
+    "numero": "#134",
+    "tipo": ["Água"],
+    "categoria": "Pokémon Bolha",
+    "altura": "1.0 m",
+    "peso": "29.0 kg",
+    "descricao": "A composição celular de Vaporeon é semelhante à da água. Quando submerso, torna-se invisível, fundindo-se completamente com o ambiente aquático."
+  },
+  "Jolteon": {
+    "numero": "#135",
+    "tipo": ["Elétrico"],
+    "categoria": "Pokémon Relâmpago",
+    "altura": "0.8 m",
+    "peso": "24.5 kg",
+    "descricao": "Jolteon controla íons negativos no ar para gerar raios de 10.000 volts. Seus pelos eriçados funcionam como agulhas afiadas quando ele se sente ameaçado."
+  }
+}
